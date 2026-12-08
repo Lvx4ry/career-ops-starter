@@ -1,0 +1,16 @@
+candidate:
+  full_name: "Example Candidate"
+  title: "Software Developer"
+  email: "candidate@example.com"
+  location: "Your city and country"
+  years_of_experience: 0
+target_roles:
+  primary:
+    - "Replace after discussing actual experience and desired roles"
+compensation:
+  currency: "USD"
+  minimum: "Confirm with the candidate"
+location:
+  country: "Confirm country"
+  city: "Confirm city"
+  timezone: "UTC"

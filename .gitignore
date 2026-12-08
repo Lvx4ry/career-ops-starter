@@ -1,0 +1,27 @@
+# Personal instances must live OUTSIDE this repository.
+config.local.json
+private/
+runtime/
+resultados/
+entregas/
+entrega-estado/
+revision-cache/
+evaluaciones.json
+operator*
+known_hosts
+*.gpg
+*.pem
+*.key
+*.p12
+*.pdf
+*.docx
+*.vmdk
+*.vmx
+*.iso
+*.log
+*.jsonl
+.env*
+!*.example
+node_modules/
+__pycache__/
+test-results/

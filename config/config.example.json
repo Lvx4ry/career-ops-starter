@@ -1,0 +1,34 @@
+{
+  "instance_id": "career-ops",
+  "timezone": "Argentina Standard Time",
+  "start_time": "08:35",
+  "weekdays_only": true,
+  "retry_hours": 4,
+  "check_minutes": 30,
+  "vm": {
+    "vmrun": "C:\\Program Files (x86)\\VMware\\VMware Workstation\\vmrun.exe",
+    "vmx": "",
+    "ssh_user": "",
+    "ssh_key": "operator",
+    "known_hosts": "known_hosts",
+    "host_key_alias": "career-ops"
+  },
+  "agent": {
+    "executable": "",
+    "arguments": [
+      "exec",
+      "--ephemeral",
+      "--skip-git-repo-check"
+    ]
+  },
+  "mail": {
+    "sender": "",
+    "recipient": "",
+    "subject_prefix": "Career-Ops",
+    "authorized": false
+  },
+  "backup": {
+    "folder_id": "",
+    "authorized": false
+  }
+}

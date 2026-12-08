@@ -1,0 +1,84 @@
+# Example sources and broad discovery keywords; customize country/companies/roles before activation.
+# Copiar al directorio de datos de Career-Ops como portals.yml.
+# Los títulos sirven para descubrir avisos. Evaluar requisitos en la ficha completa.
+tracked_companies:
+  - name: Talent Connect
+    careers_url: https://jobs.talentconnect.ai/
+    provider: teamtailor
+    enabled: true
+  - name: Coderio
+    careers_url: https://jobs.lever.co/coderio
+    provider: lever
+    enabled: true
+  - name: Devsu
+    careers_url: https://apply.workable.com/devsu
+    enabled: true
+  - name: Azumo
+    careers_url: https://apply.workable.com/azumo
+    enabled: true
+  - name: Endava
+    careers_url: https://careers.smartrecruiters.com/Endava
+    enabled: true
+  - name: Bask Health
+    careers_url: https://apply.workable.com/bask-health-1
+    enabled: true
+
+location_filter:
+  allow: [Remote, Remoto, Worldwide]
+experience_filter:
+  enabled: true
+  stretch_years: 3
+  action: label
+  concurrency: 2
+title_filter:
+  positive:
+    - '.NET'
+    - 'C#'
+    - 'Backend'
+    - 'Back-End'
+    - 'Fullstack'
+    - 'Full stack'
+    - 'Full-stack'
+    - 'FDE'
+    - 'Forward Deployed'
+    - 'Software Engineer'
+    - 'Software Developer'
+    - 'Integraciones'
+    - 'Integration'
+    - 'APIs'
+    - 'React'
+    - 'Developer'
+    - 'Desarrollador'
+    - 'Programador'
+    - 'Engineer'
+    - 'Ingeniero'
+    - 'Software'
+    - 'Frontend'
+    - 'Front-End'
+    - 'Support'
+    - 'Soporte'
+    - 'Application'
+    - 'Aplicaciones'
+    - 'Implement'
+    - 'Integraci'
+    - 'QA'
+    - 'Quality Assurance'
+    - 'Tester'
+    - 'Testing'
+    - 'Automat'
+    - 'Analyst'
+    - 'Analista'
+    - 'SQL'
+    - 'Data'
+    - 'Datos'
+    - 'Consult'
+    - 'Solution'
+    - 'Soluciones'
+    - 'DevOps'
+    - 'Cloud'
+    - 'Platform'
+    - 'Plataforma'
+    - 'Technical'
+    - 'Tecnico'
+    - 'Técnico'
+  negative: []

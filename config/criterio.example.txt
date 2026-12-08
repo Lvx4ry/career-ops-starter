@@ -1,0 +1,6 @@
+VERSION: configure-before-use
+Template only. The installing assistant must replace this with the candidate's actual preferences.
+Record: verified experience and CV sources, preferred and acceptable role families, exclusions, technologies, seniority flexibility, countries, work authorization, remote/hybrid/on-site preferences, salary basis and floor, language, and contact permissions.
+Keep uncertainty explicit. Ask before widening ambiguous role families. Distinguish core job requirements from adjacent tasks. A title or number of years alone is insufficient to reject or accept a job.
+Keep all plausible new opportunities, ordered by fit, with concrete gaps. No arbitrary count cap. Verify current individual posting and application route. Source failure is not evidence of no jobs. A discovery match is not a recommendation.
+Default permission: research only. Sending a summary to the candidate requires configured authorization; contacting employers or submitting applications requires separate explicit authorization.
