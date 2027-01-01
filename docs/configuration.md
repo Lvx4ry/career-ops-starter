@@ -52,3 +52,5 @@ La rutina completa de referencia exige ambos permisos: correo propio y respaldo 
 Después de editar, validar formato, campos obligatorios, rutas existentes, zona horaria, identidad del usuario SSH y conectores habilitados. Probar manualmente las funciones afectadas. Un cambio de perfil o criterios invalida las decisiones previas que dependan de ellos; un cambio de destino de correo o Drive requiere verificar nuevamente el destino y su autorización.
 
 Guardar las autorizaciones y la evidencia en la instancia privada. Los valores `authorized` expresan el estado configurado; escribir `true` por cuenta del agente no obtiene la autorización humana. Actualizar el retest y registrar de nuevo las tareas cuando cambien horarios, argumentos, rutas o contexto de ejecución.
+
+Ver [Docker, respaldos legacy, Get on Board y rollback](portable-recovery.md).

@@ -40,3 +40,5 @@ Verificar tamaño y hash del objeto remoto. Si el conector no ofrece un hash suf
 ## Si falta material
 
 Sin clave no se debe prometer recuperar un respaldo cifrado. Sin estado de entregas, consultar el servicio de correo antes de volver a enviar. Sin respaldo de datos privados, reconstruir el perfil con la persona; no inferirlo del kit ni del perfil de otro usuario.
+
+Ver [Docker, respaldos legacy, Get on Board y rollback](portable-recovery.md).

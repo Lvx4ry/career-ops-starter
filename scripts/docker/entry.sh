@@ -40,11 +40,20 @@ case "${1:-status}" in
         ready ;;
     restore)
         empty_home
+        export RECOVERY_PROFILE="$profile"
         bash "$src/restore.sh" /recovery.gpg
+        find career-ops/data career-ops/config/profile.yml career-ops/cv.md career-ops/portals.yml kit \
+            -type f -print0 | sort -z | xargs -0 sha256sum > .restored.sha256
         echo restored > .ready
         ready ;;
     scan)
         ready
+        for name in profile.yml criterio.txt cv.md voice.md; do
+            [[ -s "$profile/$name" ]] || exit 2
+            if grep -Eq 'configure-before-use|Example Candidate|Replace this template|Ask the candidate' "$profile/$name"; then
+                echo 'Replace template before scanning' >&2; exit 2
+            fi
+        done
         install -m 600 "$profile/criterio.txt" career-ops/data/private/criterio.txt
         if [[ -s "$out/evaluaciones.json" ]]; then
             install -m 600 "$out/evaluaciones.json" career-ops/data/evaluaciones.json
@@ -55,6 +64,20 @@ case "${1:-status}" in
         ready
         bash "$src/backup.sh"
         publish respaldo.tar.gz.gpg ;;
+    verify)
+        ready
+        export PATH="$HOME/.local/bin:$PATH"
+        [[ -s .restored.sha256 ]]
+        sha256sum --check --status .restored.sha256 || { echo 'Restored state changed' >&2; exit 2; }
+        node --check career-ops/scan.mjs
+        for name in profile.yml criterio.txt cv.md voice.md; do
+            cmp -s "kit/$name" "$profile/$name" || { echo "Profile differs: $name" >&2; exit 2; }
+        done
+        if [[ -n ${RECOVERY_EVALUATIONS:-} ]]; then
+            cmp -s "$RECOVERY_EVALUATIONS" career-ops/data/evaluaciones.json
+        fi
+        [[ -s .careerops-recovery && $(stat -c %a .careerops-recovery) == 600 ]]
+        echo 'Restored state verified' ;;
     status) ready; echo 'Scanner initialized' ;;
-    *) echo 'Expected init, restore, scan, backup or status' >&2; exit 2 ;;
+    *) echo 'Expected init, restore, scan, backup, verify or status' >&2; exit 2 ;;
 esac

@@ -14,6 +14,16 @@ try {
     Must-Fail {& (Join-Path $repo 'scripts\windows\Initialize-Instance.ps1') -Destination (Join-Path $repo 'private')} 'Initializer accepted data inside repo'
     $cfg=Get-Content -LiteralPath (Join-Path $fixture 'config.local.json') -Raw | ConvertFrom-Json
     . (Join-Path $fixture 'Common.ps1')
+    . (Join-Path $fixture 'GetOnBrd.ps1')
+    Check ($null -eq (Get-CareerOpsPortalOptions $cfg)) 'Portal must default off'
+    Check ($null -eq (Get-CareerOpsPortalOptions ([pscustomobject]@{}))) 'Legacy config'
+    Must-Fail {Get-CareerOpsPortalOptions ([pscustomobject]@{getonbrd_mcp='false'})} 'String boolean'
+    $portal=Get-CareerOpsPortalOptions ([pscustomobject]@{getonbrd_mcp=$true})
+    Check ($portal.Arguments.Count -eq 6 -and $portal.Arguments[5] -ceq "mcp_servers.careerops_gob.enabled_tools=['job_details']") 'Unexpected portal tools'
+    Check ($portal.Arguments[3] -ceq "mcp_servers.careerops_gob.scopes=['mcp:pro.read']") 'Unexpected portal scope'
+    foreach($file in 'docker/versions.env','ubuntu-kit/versions.env','docker/entry.sh','ubuntu-kit/recover.py'){
+        Check (![IO.File]::ReadAllText((Join-Path $fixture $file)).Contains("`r")) 'Non-LF runtime'
+    }
     Must-Fail {Assert-CareerOpsReady $fixture $cfg} 'Unconfigured instance passed readiness'
     Check ((Get-CareerOpsMutexName $fixture 'scan') -ne (Get-CareerOpsMutexName ($fixture+'-other') 'scan')) 'Instances share a mutex'
     . (Join-Path $fixture 'Estado-diario.ps1')

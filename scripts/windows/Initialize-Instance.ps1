@@ -18,4 +18,16 @@ Copy-Item -LiteralPath (Join-Path $repo 'config\upstream-package-lock.json') -De
 foreach($file in Get-ChildItem -LiteralPath (Join-Path $repo 'scripts\ubuntu') -File){Copy-Item -LiteralPath $file.FullName -Destination (Join-Path $dest 'ubuntu-kit')}
 Copy-Item -LiteralPath (Join-Path $repo 'scripts\ubuntu\buscar.sh') -Destination $dest
 @{estado='pendiente';autorizacion_drive=$false;checks=@()} | ConvertTo-Json | Set-Content -LiteralPath (Join-Path $dest 'retest-completo.json') -Encoding UTF8
+# Only public build inputs. Never use the private instance as build context.
+foreach($name in 'install.sh','versions.env','package-lock.json'){
+    Copy-Item -LiteralPath (Join-Path $dest "ubuntu-kit/$name") -Destination (Join-Path $dest "docker/$name")
+}
+foreach($dir in 'docker','ubuntu-kit'){
+    foreach($file in Get-ChildItem -LiteralPath (Join-Path $dest $dir) -File){
+        if($file.Extension -in '.env','.sh','.py','.yaml'){
+            $body=[IO.File]::ReadAllText($file.FullName).Replace("`r`n","`n")
+            [IO.File]::WriteAllText($file.FullName,$body,[Text.UTF8Encoding]::new($false))
+        }
+    }
+}
 Write-Output "Instance created at $dest. Configure private files, runtime, mail and backup; complete acceptance checks before scheduling."

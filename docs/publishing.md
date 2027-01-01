@@ -24,6 +24,7 @@ Una categoría permitida no aprueba automáticamente todos los archivos de una c
 
    ```powershell
    ./tests/Test-Offline.ps1
+   python -B ./tests/test_recovery.py
    python ./tests/check_package.py
    ```
 
