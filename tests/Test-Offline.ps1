@@ -17,7 +17,7 @@ try {
     Must-Fail {Assert-CareerOpsReady $fixture $cfg} 'Unconfigured instance passed readiness'
     Check ((Get-CareerOpsMutexName $fixture 'scan') -ne (Get-CareerOpsMutexName ($fixture+'-other') 'scan')) 'Instances share a mutex'
     . (Join-Path $fixture 'Estado-diario.ps1')
-    $out=Join-Path $fixture 'resultados';New-Item -ItemType Directory $out | Out-Null
+    $out=Join-Path $fixture 'resultados';Check (Test-Path (Join-Path $fixture 'docker\compose.yaml')) 'Missing Compose template'
     foreach($n in @('pipeline.md','respaldo.tar.gz.gpg')){Set-Content -LiteralPath (Join-Path $out $n) -Value 'fixture'}
     Set-Content -LiteralPath (Join-Path $out 'ultima.log') -Value 'New offers added: 0'
     function Decision($stamp,$now,$expect){Set-Content -LiteralPath (Join-Path $out 'ultima-ok') -Value $stamp;Check ((Get-CareerOpsDailyDecision $fixture ([DateTimeOffset]$now)) -eq $expect) "Daily decision: $stamp / $now"}

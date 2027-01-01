@@ -7,6 +7,8 @@ if(Test-Path -LiteralPath $dest){throw 'Choose a new empty instance path; existi
 New-Item -ItemType Directory -Path $dest | Out-Null
 foreach($d in @('private','ubuntu-kit')){New-Item -ItemType Directory -Path (Join-Path $dest $d) | Out-Null}
 foreach($file in Get-ChildItem -LiteralPath $PSScriptRoot -File){if($file.Name -ne 'Initialize-Instance.ps1'){Copy-Item -LiteralPath $file.FullName -Destination $dest}}
+Copy-Item -LiteralPath (Join-Path $repo 'scripts\docker') -Destination (Join-Path $dest 'docker') -Recurse
+New-Item -ItemType Directory -Path (Join-Path $dest 'resultados') | Out-Null
 Copy-Item -LiteralPath (Join-Path $repo 'config\config.example.json') -Destination (Join-Path $dest 'config.local.json')
 Copy-Item -LiteralPath (Join-Path $repo 'config\Entrega-schema.json') -Destination $dest
 Copy-Item -LiteralPath (Join-Path $repo 'prompts\Entrega-autonoma.txt') -Destination $dest
@@ -16,4 +18,4 @@ Copy-Item -LiteralPath (Join-Path $repo 'config\upstream-package-lock.json') -De
 foreach($file in Get-ChildItem -LiteralPath (Join-Path $repo 'scripts\ubuntu') -File){Copy-Item -LiteralPath $file.FullName -Destination (Join-Path $dest 'ubuntu-kit')}
 Copy-Item -LiteralPath (Join-Path $repo 'scripts\ubuntu\buscar.sh') -Destination $dest
 @{estado='pendiente';autorizacion_drive=$false;checks=@()} | ConvertTo-Json | Set-Content -LiteralPath (Join-Path $dest 'retest-completo.json') -Encoding UTF8
-Write-Output "Instance created at $dest. Configure private files, VM/SSH, mail and backup; complete acceptance checks before scheduling."
+Write-Output "Instance created at $dest. Configure private files, runtime, mail and backup; complete acceptance checks before scheduling."

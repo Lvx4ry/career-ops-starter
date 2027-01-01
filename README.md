@@ -1,5 +1,7 @@
 # career-ops-starter
 
+**Opción experimental:** [escáner con Docker Compose y migración sin disco virtual](docs/docker.md). VMware sigue siendo el valor predeterminado.
+
 Kit para que una persona y su IA preparen una rutina privada de búsqueda laboral basada en [career-ops](https://github.com/career-ops-hq/career-ops). Incluye un punto de partida para configuración, ejecución, recuperación y pruebas. Cada instalación usa el perfil, las cuentas y los permisos de su dueño.
 
 La referencia es Windows con VMware Workstation y una VM Ubuntu 24.04 de 2 CPU y 4 GB de RAM. Codex CLI es el agente de referencia. Otro host, hipervisor o agente puede adaptarse si conserva los [contratos de funcionamiento](docs/architecture.md) y supera las pruebas. No se promete instalación automática universal.

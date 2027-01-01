@@ -17,6 +17,20 @@ $iniciada = $false
 try {
     $decision = Get-CareerOpsDailyDecision -CarpetaVM $CarpetaVM
     if ($decision -ne 'pendiente') { Write-Output "Career-Ops: $decision"; return }
+    if ($config.runtime -ceq 'docker') {
+        $compose = Join-Path $CarpetaVM 'docker\compose.yaml'
+        $project = 'cops-' + $config.instance_id.ToLowerInvariant()
+        $eval = Join-Path $CarpetaVM 'evaluaciones.json'
+        $staged = Join-Path $resultados 'evaluaciones.json'
+        if (Test-Path -LiteralPath $eval) { Copy-Item -LiteralPath $eval -Destination $staged -Force }
+        elseif (Test-Path -LiteralPath $staged) { throw 'Review stale evaluations before scanning.' }
+        & docker.exe compose -p $project -f $compose run --rm -T scanner scan
+        if ($LASTEXITCODE -ne 0) { throw 'Docker scan failed.' }
+        $done = Join-Path $resultados 'ultima-completada'
+        Set-Content -LiteralPath "$done.partial" -Value ([DateTimeOffset]::UtcNow.ToString('yyyyMMddTHHmmssZ'))
+        Move-Item -LiteralPath "$done.partial" -Destination $done -Force
+        return
+    }
     $activas = @(& $vmrun -T ws list)
     if ($LASTEXITCODE) { throw 'VMware no pudo enumerar las máquinas.' }
     if ($activas -notcontains $vmx) {
