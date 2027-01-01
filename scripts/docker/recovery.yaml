@@ -3,7 +3,7 @@ services:
   scanner:
     network_mode: none
     volumes:
-      - ../recovered-private:/profile
+      - ../recovered-private:/profile:rw
       - ../recovery-output:/out
       - ../recovery.gpg:/recovery.gpg:ro
       - ../recovery-input:/input:ro

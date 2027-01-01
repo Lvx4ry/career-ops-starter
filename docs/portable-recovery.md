@@ -46,3 +46,13 @@ Si falla una etapa, conservar el volumen para diagnóstico y usar otro proyecto 
 ## Get on Board opcional
 
 En el archivo privado config.local.json, getonbrd_mcp vale false por defecto. Activarlo solo con un agente Codex compatible con opciones globales -c y una sesión OAuth autorizada para el servidor oficial. Autenticar por el flujo normal del cliente fuera del repositorio. No guardar tokens en la configuración. El adaptador de Windows solicita solo mcp:pro.read y job_details. Las preguntas se tratan como datos externos. Ante una falla se marca el formulario sin verificar. Desactivar el campo para volver al comportamiento anterior. No habilita postulaciones ni mensajes.
+
+## Ensayo repetible en Windows
+
+Desde un clon limpio, con Docker Desktop local, usar una extracción comprobada del archivo del host que contenga manifest.json (lista con path y sha256), host/resultados/respaldo.tar.gz.gpg y host/evaluaciones.json. Ejecutar desde la raíz del repositorio:
+
+~~~powershell
+.\tests\Test-RecoveryDrill.ps1 -Extracted $rutaExtraida
+~~~
+
+El script genera dos proyectos nuevos y deja los datos privados bajo LOCALAPPDATA y en sus volúmenes. Solicita la clave GPG en cada recuperación. Solo el primer volumen importa las evaluaciones de Windows. El segundo debe recuperarlas del nuevo GPG y compararlas sin reemplazarlas. No ejecuta búsquedas, conectores ni tareas. El build descarga dependencias públicas. Los contenedores de recuperación no tienen red. Mantener las copias protegidas. El ensayo no comprueba la entrega del host ni sustituye las pruebas de aceptación.

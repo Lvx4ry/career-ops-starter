@@ -6,7 +6,7 @@ trap 'rm -rf -- "$tmp"' EXIT
 export HOME="$tmp/home" SCAN_OUTPUT="$tmp/out" SCAN_PROFILE="$tmp/profile" SCAN_SOURCE="$tmp/src"
 mkdir -p "$HOME" "$SCAN_OUTPUT" "$SCAN_PROFILE" "$SCAN_SOURCE"
 entry="$root/scripts/docker/entry.sh"
-cp "$root"/scripts/ubuntu/* "$SCAN_SOURCE/"
+cp "$root"/scripts/ubuntu/{*.sh,versions.env,recover.py} "$SCAN_SOURCE/"
 for f in cv.md profile.yml criterio.txt voice.md; do echo synthetic > "$SCAN_PROFILE/$f"; done
 echo '{}' > "$SCAN_SOURCE/package-lock.json"
 cat > "$SCAN_SOURCE/install.sh" <<'INSTALL'
