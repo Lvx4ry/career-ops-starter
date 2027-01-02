@@ -56,3 +56,9 @@ Desde un clon limpio, con Docker Desktop local, usar una extracción comprobada 
 ~~~
 
 El script genera dos proyectos nuevos y deja los datos privados bajo LOCALAPPDATA y en sus volúmenes. Solicita la clave GPG en cada recuperación. Solo el primer volumen importa las evaluaciones de Windows. El segundo debe recuperarlas del nuevo GPG y compararlas sin reemplazarlas. No ejecuta búsquedas, conectores ni tareas. El build descarga dependencias públicas. Los contenedores de recuperación no tienen red. Mantener las copias protegidas. El ensayo no comprueba la entrega del host ni sustituye las pruebas de aceptación.
+
+## Comparar dos generaciones de respaldo
+
+Desde Linux o WSL con Python 3 y GPG, ejecutar `python3 tests/compare_recovery.py /ruta/al/ensayo`. La carpeta de ensayo contiene los directorios 1 y 2 generados por Test-RecoveryDrill.ps1. Usar únicamente las copias propias ya verificadas. GPG solicita la clave dos veces en la terminal. La comparación lee el GPG original y el regenerado de la primera ronda en memoria, sin extraer archivos ni iniciar Docker. Verifica los datos de aplicación, la guía anterior, los campos reconstruidos del kit y las evaluaciones contra la copia de Windows.
+
+PASS no certifica todos los archivos del kit. Revisar localmente los cambios del kit, especialmente documentos adicionales y scripts personalizados, con `--details`. No compartir esa lista si tiene nombres privados. REVIEW indica diferencias que requieren investigación antes de cambiar de sistema. No valida el correo, MCP ni los checkpoints de Windows.
