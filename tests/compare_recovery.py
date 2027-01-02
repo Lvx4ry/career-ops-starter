@@ -2,6 +2,7 @@
 import argparse
 import hashlib
 import io
+import re
 import subprocess
 import tarfile
 from collections import Counter
@@ -34,7 +35,13 @@ def inventory(raw):
             if item.isdir():
                 result[name] = None
             elif item.isfile():
-                result[name] = digest(archive.extractfile(item))
+                stream = archive.extractfile(item)
+                if name == 'kit/career-ops-revision.txt':
+                    revision = stream.read(43)
+                    if not re.fullmatch(rb'[0-9a-f]{40}(?:\r?\n)?', revision):
+                        raise ValueError('Invalid upstream revision')
+                    stream = io.BytesIO(revision[:40])
+                result[name] = digest(stream)
             else:
                 raise ValueError('Unexpected member type')
     return result
@@ -57,6 +64,8 @@ def compare(old, new, evaluations):
             status = 'directory' if name not in old or name not in new else 'review'
         elif name == EVAL and new.get(name) == evaluations:
             status = 'host evaluations'
+        elif name in old and name.lower().endswith('.pdf'):
+            status = 'review'
         elif name.startswith('kit/') and name != 'kit/career-ops-revision.txt':
             status = 'kit difference'
         elif name.startswith((APP+'data/cache/', APP+'data/parser-output/')) and name not in new:
@@ -104,6 +113,8 @@ def main():
         for name in sorted(old.keys() | new.keys()):
             if name not in old or name not in new or old[name] != new[name]:
                 print('+' if name not in old else '-' if name not in new else '~', repr(name))
+        for name in review:
+            print('REVIEW', repr(name))
     if review:
         raise SystemExit('REVIEW: %d unexpected or missing entries' % len(review))
     print('PASS: checked application files and host evaluations. Review kit differences separately.')

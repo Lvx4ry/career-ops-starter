@@ -60,6 +60,11 @@ def stage(archive, dest, revision, guide=None, profile=None, evaluations=None):
         shutil.copyfile(evaluations, app / 'data/evaluaciones.json')
     selected = dest / 'selected'
     selected.mkdir()
+    for filename in ('cv-en.pdf', 'cv-es.pdf'):
+        pdf = kit / filename
+        if pdf.exists():
+            require(pdf.is_file() and pdf.stat().st_size > 0, 'Invalid CV attachment')
+            shutil.copyfile(pdf, selected / filename)
     for name, src in fields.items():
         shutil.copyfile(src, selected / name)
     for name in FIELDS:

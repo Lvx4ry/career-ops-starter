@@ -44,6 +44,19 @@ class Recovery(unittest.TestCase):
         self.assertEqual((self.root / 'career-ops/data/evaluaciones.json').read_bytes(), b'[1]')
         self.assertFalse((self.root / 'selected/install.sh').exists())
 
+    def test_cv_attachments(self):
+        for lang in ('en', 'es'):
+            self.files[f'kit/cv-{lang}.pdf'] = b'%PDF-' + lang.encode()
+        self.run_stage()
+        for lang in ('en', 'es'):
+            self.assertEqual((self.root / f'selected/cv-{lang}.pdf').read_bytes(),
+                             self.files[f'kit/cv-{lang}.pdf'])
+
+    def test_empty_attachment(self):
+        self.files['kit/cv-es.pdf'] = b''
+        with self.assertRaises(ValueError):
+            self.run_stage()
+
     def test_modern(self):
         self.files['kit/voice.md'] = self.files.pop('kit/voz.md')
         self.run_stage()

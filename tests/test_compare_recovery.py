@@ -23,6 +23,29 @@ class CompareTests(unittest.TestCase):
         self.assertEqual(missing, [])
         self.assertEqual(counts['kit difference'], 2)
 
+    def test_revision(self):
+        def record(data):
+            buf = io.BytesIO()
+            with tarfile.open(fileobj=buf, mode='w:gz') as archive:
+                item = tarfile.TarInfo('kit/career-ops-revision.txt')
+                item.size = len(data)
+                archive.addfile(item, io.BytesIO(data))
+            return inventory(buf.getvalue())
+        rev = b'a' * 40
+        self.assertEqual(record(rev), record(rev + b'\r\n'))
+        self.assertNotEqual(record(rev), record(b'b' * 40))
+        with self.assertRaises(ValueError):
+            record(rev + b'extra')
+
+    def test_attachment(self):
+        name = 'kit/cv-es.pdf'
+        self.old[name] = b'original'
+        self.assertIn(name, compare(self.old, self.new, b'latest')[1])
+        self.new[name] = b'changed'
+        self.assertIn(name, compare(self.old, self.new, b'latest')[1])
+        self.new[name] = b'original'
+        self.assertFalse(compare(self.old, self.new, b'latest')[1])
+
     def test_missing(self):
         del self.new['career-ops/cv.md']
         self.assertIn('career-ops/cv.md', compare(self.old, self.new, b'latest')[1])
