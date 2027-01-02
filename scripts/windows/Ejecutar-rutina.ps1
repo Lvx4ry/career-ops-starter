@@ -3,6 +3,8 @@ $ErrorActionPreference = 'Stop'
 . (Join-Path $PSScriptRoot 'Common.ps1')
 $config = Get-CareerOpsSettings -Root $CarpetaVM
 . (Join-Path $PSScriptRoot 'Estado-diario.ps1')
+. (Join-Path $PSScriptRoot 'GetOnBrd.ps1')
+$portal = Get-CareerOpsPortalOptions $config
 $zona = [TimeZoneInfo]::FindSystemTimeZoneById($config.timezone)
 $ahora = [DateTimeOffset]::UtcNow
 $local = [TimeZoneInfo]::ConvertTime($ahora, $zona)
@@ -46,11 +48,13 @@ try {
     $eventos = Join-Path $estado "$stamp.eventos.jsonl"
     $errores = Join-Path $estado "$stamp.stderr.log"
     $base = Get-Content -LiteralPath (Join-Path $PSScriptRoot 'Entrega-autonoma.txt') -Raw -Encoding UTF8
+    if ($portal) { $base += "`n" + $portal.Instructions }
     $prompt = $base + "`n`nDATOS DE ESTA CORRIDA (generados localmente):`n" + ($snapshot | ConvertTo-Json -Compress) + "`nCarpetaVM: $CarpetaVM"
     $argsCodex = @($config.agent.arguments) + @('-C',$CarpetaVM,'--json','--output-schema',(Join-Path $PSScriptRoot 'Entrega-schema.json'),'-o',$salida,'-')
     $OutputEncoding = New-Object System.Text.UTF8Encoding($false)
     $oldPreference = $ErrorActionPreference
     $ErrorActionPreference = 'Continue'
+    if ($portal) { $argsCodex = $portal.Arguments + $argsCodex }
     try { $prompt | & $codex @argsCodex 1> $eventos 2> $errores; $codigo = $LASTEXITCODE }
     finally { $ErrorActionPreference = $oldPreference }
     if ($codigo -ne 0 -or -not (Test-Path -LiteralPath $salida)) { throw "La entrega autónoma no terminó. Ver $errores" }

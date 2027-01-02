@@ -5,6 +5,8 @@
   "weekdays_only": true,
   "retry_hours": 4,
   "check_minutes": 30,
+  "runtime": "vmware",
+  "getonbrd_mcp": false,
   "vm": {
     "vmrun": "C:\\Program Files (x86)\\VMware\\VMware Workstation\\vmrun.exe",
     "vmx": "",

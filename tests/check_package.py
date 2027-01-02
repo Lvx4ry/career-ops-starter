@@ -36,13 +36,14 @@ for path in root.rglob('*'):
     if path.suffix=='.json':
         try: json.loads(text)
         except ValueError: errors.append(f'{rel}: invalid JSON')
-    if path.suffix=='.sh' and b'\r\n' in path.read_bytes(): errors.append(f'{rel}: CRLF in Bash script')
+    if path.suffix in {'.sh','.env','.yaml','.py'} and b'\r\n' in path.read_bytes(): errors.append(f'{rel}: CRLF in Linux input')
     if path.suffix=='.md':
         for link in re.findall(r'\[[^\]]+\]\(([^)]+)\)',text):
             if '://' in link or link.startswith('#'): continue
             target=link.split('#')[0]
             if target and not (path.parent/target).exists(): errors.append(f'{rel}: missing local link {target}')
 cfg=json.loads((root/'config/config.example.json').read_text())
+if cfg.get('getonbrd_mcp') is not False: errors.append('MCP must be opt-in')
 if cfg['mail']['authorized'] or cfg['backup']['authorized']: errors.append('Example must default to unauthorized external writes')
 if cfg['mail']['sender'] or cfg['mail']['recipient'] or cfg['backup']['folder_id']: errors.append('Example must have empty account destinations')
 lock=json.loads((root/'config/upstream-package-lock.json').read_text())

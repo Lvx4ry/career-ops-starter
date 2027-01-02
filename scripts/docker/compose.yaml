@@ -1,0 +1,27 @@
+services:
+  scanner:
+    platform: linux/amd64
+    build:
+      context: .
+      dockerfile_inline: |
+        FROM ubuntu:24.04
+        RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends ca-certificates curl git gnupg openssl python3 util-linux xz-utils && rm -rf /var/lib/apt/lists/*
+        COPY --chmod=755 entry.sh /usr/local/bin/scan-entry
+        COPY install.sh versions.env package-lock.json /opt/public/
+        RUN mkdir /opt/base && chown ubuntu:ubuntu /opt/base
+        USER ubuntu
+        RUN HOME=/opt/base CAREEROPS_KIT=/opt/public bash /opt/public/install.sh --dependencies-only
+        ENV CAREEROPS_BASE=/opt/base
+        ENV HOME=/home/ubuntu
+        WORKDIR /home/ubuntu
+        ENTRYPOINT ["/usr/local/bin/scan-entry"]
+    command: ["status"]
+    init: true
+    security_opt: ["no-new-privileges:true"]
+    volumes:
+      - state:/home/ubuntu
+      - ../ubuntu-kit:/source:ro
+      - ../private:/profile:ro
+      - ../resultados:/out
+volumes:
+  state: {}

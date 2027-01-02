@@ -102,3 +102,5 @@ Con el retest aprobado, probar `Ejecutar-rutina.ps1` manualmente y luego usar `P
 ## Variante Linux sin Windows ni VM
 
 Preparar un usuario y un directorio privado; copiar los recursos necesarios a `~/kit`, ejecutar el instalador Ubuntu y probar `bash ~/kit/buscar.sh`. Este escaneo manual no requiere Gmail ni Drive y no envía correos. Para añadir revisión con IA, entrega y programación, adaptar expresamente la capa Windows a un agente y programador Linux que respeten zona horaria, estado diario, deduplicación y backoff. El control VMware y WScript no aplican, pero los demás contratos y el retest sí. Documentar los servicios y comandos reales de esa adaptación; este kit no implementa por defecto una rutina completa Linux desatendida.
+
+Ver [Docker, respaldos legacy, Get on Board y rollback](portable-recovery.md).
